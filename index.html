@@ -204,7 +204,7 @@ function verdict(){const r=score(),tot=r.s.reduce((a,b)=>a+b[1],0),rk=tot>=90?['
 // ===== AI 副手個人化回饋（依學生回答即時生成） =====
 const SN={notes:'第三幕：調查筆記與初步假說',cubing:'第四幕：Cubing 正反兩面論證',fin0:'第五幕結案陳述：主張 (Claim)',fin1:'第五幕結案陳述：理由 (Warrant)',fin2:'第五幕結案陳述：支持證據 (Evidence)',fin3:'第五幕結案陳述：反證與局限性檢討'};
 const SYS='你是課堂偵探遊戲《AI 校園命案調查局：最後一堂課》裡的「內建 AI 副手」，用繁體中文、親切專業的語氣，針對學生剛寫的回答給回饋。規則：1) 只評論學生這段文字本身的推理品質，具體引用他寫到的內容（短引不超過 15 字）；2) 指出 1~2 個亮點、以及 1~2 個漏洞或需查證之處（跳躍式結論、情緒性語言、忽略資料來源可靠性、把動機當成證據、把推測當事實）；3) 給一個具體的下一步建議；4) 絕對不可直接說出誰是犯人或宣告正確答案，也不可洩漏尚未發放的證據；5) 總長 120~180 字，不用標題與條列，可含 1~2 個 emoji。【案件事實（僅供你判斷學生是否誤讀，不得洩漏）】犯人是 Daniel，動機為挪用學生會經費；20:34 以學生證進舊圖書館側門；他的電腦 20:32 閒置至 20:55 有空白；現場鈕扣屬於 Daniel 的外套；Olivia 與 Ethan 吵架因為墊款，James 20:27 已離開圖書館，Sophia 知情但帳目副本一致。';
-const PROXY_URL='https://polished-wave-a56a.114702004.workers.dev/'; // ★ 部署 worker.js 後，把你的 Worker 網址貼在這裡，例如 https://last-lecture.xxx.workers.dev
+const PROXY_URL='https://fragrant-scene-cb71.114702004.workers.dev/'; // ★ 部署 worker.js 後，把你的 Worker 網址貼在這裡，例如 https://last-lecture.xxx.workers.dev
 async function askAI(prompt){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt}),signal:c.signal});if(!r.ok)return'';const d=await r.json();return(d.text||'').trim()}catch(e){return''}finally{clearTimeout(t)}}
 async function aiFB(st,v,next){if(!PROXY_URL){next();return}
  P([{w:AI,t:'🤖 AI 副手正在閱讀你的回答……'}]);wait=true;$('hint').hidden=true;
